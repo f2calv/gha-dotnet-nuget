@@ -5,7 +5,7 @@
 [![Marketplace](https://img.shields.io/badge/Marketplace-.NET%20Build%2FTest%2FPack%2FPush-blue)](https://github.com/marketplace/actions/net-build-test-pack-push)
 [![CI](https://github.com/f2calv/gha-dotnet-nuget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/f2calv/gha-dotnet-nuget/actions/workflows/ci.yml)
 
-The [Action contract](https://github.com/f2calv/gha-dotnet-nuget/blob/main/action.yml) installs .NET SDKs 10 and 11. SDKs 8 and 9 are no longer supported. Use a Linux runner with Bash, `jq` and GNU `find` (for example `ubuntu-24.04`). Package projects must be packable; set `IsPackable` to `false` for projects that must not ship. Push discovery searches `src/**/*.nupkg`, so custom pack output outside `src/` will not be published.
+The [Action contract](https://github.com/f2calv/gha-dotnet-nuget/blob/main/action.yml) installs .NET SDKs 10 and 11. SDKs 8 and 9 are no longer supported. Use a Linux runner with Bash, `jq` and GNU `find` (for example `ubuntu-24.04`). Package projects must be packable; set `IsPackable` to `false` for projects that must not ship. Push discovery selects `.nupkg` files from `$RUNNER_TEMP/nupkg`, where the Action writes its pack output.
 
 ## Usage
 
@@ -28,7 +28,7 @@ jobs:
           push: false
 ```
 
-`@v2` is the published floating-major Action reference; [v2.3.4](https://github.com/f2calv/gha-dotnet-nuget/releases/tag/v2.3.4) is an available immutable release. A floating `vMAJOR.MINOR` alias, such as `@v2.3`, is also published for callers that want only patch releases of one minor line.
+`@v2` is the published floating-major Action reference; [v2.4.0](https://github.com/f2calv/gha-dotnet-nuget/releases/tag/v2.4.0) is an available immutable release. A floating `vMAJOR.MINOR` alias, such as `@v2.4`, is also published for callers that want only patch releases of one minor line.
 
 The Action checks out the caller repository itself. With `checkout: false`, the caller must first provide the source tree. `checkout-ref` changes the checked-out code, **not** the branch used by publishing gates.
 
